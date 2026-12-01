@@ -1,0 +1,141 @@
+/* =========================
+   🌈 FONDO GENERAL
+========================= */
+ion-content {
+  --background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+/* CONTENEDOR */
+#container {
+  padding: 16px;
+}
+
+/* =========================
+   📊 TARJETA DE ESTADÍSTICAS
+========================= */
+.stats-container ion-card {
+  border-radius: 18px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  color: white;
+}
+
+/* TEXTO */
+.stats-container p {
+  margin: 4px 0;
+}
+
+/* PROGRESS BAR */
+ion-progress-bar {
+  margin-top: 12px;
+  height: 8px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* =========================
+   📋 LISTA DE TAREAS
+========================= */
+ion-list {
+  background: transparent;
+}
+
+/* ITEM */
+.task-item {
+  --background: white;
+  --min-height: 60px;
+
+  margin: 10px 0;
+  border-radius: 14px;
+
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+
+  display: flex;
+  align-items: center;
+
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* HOVER EFECTO */
+.task-item:hover {
+  transform: scale(1.01);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+}
+
+/* CLICK FIX (NO SALTO) */
+ion-item.item-interactive.ion-activated {
+  transform: none !important;
+  opacity: 1 !important;
+}
+
+/* SLIDE FIX */
+ion-item-sliding.item-sliding-active ion-item {
+  transform: translateX(0) !important;
+}
+
+/* =========================
+   📝 TEXTO DE TAREA
+========================= */
+.task-item ion-label {
+  font-size: 15px;
+  color: #333;
+  transition: all 0.2s ease;
+}
+
+/* COMPLETADA */
+.task-done {
+  text-decoration: line-through;
+  color: #999;
+  opacity: 0.7;
+}
+
+/* =========================
+   ☑️ CHECKBOX
+========================= */
+ion-checkbox {
+  margin-right: 12px;
+  --size: 20px;
+  --checkbox-background-checked: #667eea;
+  --border-color-checked: #667eea;
+}
+
+/* =========================
+   🗑 BOTÓN BORRAR
+========================= */
+ion-button {
+  --padding-start: 6px;
+  --padding-end: 6px;
+}
+
+/* =========================
+   📭 ESTADO VACÍO
+========================= */
+.empty-state {
+  text-align: center;
+  margin-top: 80px;
+  color: white;
+  opacity: 0.8;
+
+  ion-icon {
+    font-size: 60px;
+    margin-bottom: 10px;
+  }
+}
+
+/* =========================
+   ➕ BOTÓN FLOTANTE
+========================= */
+ion-fab-button {
+  --background: #ff4d6d;
+  --box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* =========================
+   🎯 TRANSICIONES SUAVES
+========================= */
+ion-item,
+ion-label,
+ion-checkbox {
+  transition: all 0.2s ease-in-out;
+}

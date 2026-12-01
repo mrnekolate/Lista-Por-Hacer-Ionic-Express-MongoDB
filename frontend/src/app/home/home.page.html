@@ -1,0 +1,94 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Lista Por Hacer</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+
+  <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <ion-toast
+    [isOpen]="isToastOpen"
+    message="Escribe algo para la tarea"
+    [duration]="2000"
+    (didDismiss)="setOpen(false)"
+    position="top">
+  </ion-toast>
+
+  <div id="container">
+
+    <div class="stats-container" *ngIf="tasks.length > 0">
+
+      <ion-card>
+        <ion-card-header>
+          <ion-card-title>Resumen de tareas</ion-card-title>
+        </ion-card-header>
+
+        <ion-card-content>
+
+          <p><strong>Total:</strong> {{ getTotalTasks() }}</p>
+          <p><strong>Completadas:</strong> {{ getCompletedTasks() }}</p>
+          <p><strong>Pendientes:</strong> {{ getPendingTasks() }}</p>
+
+          <ion-progress-bar
+            [value]="getProgress()"
+            [color]="getProgress() === 1 ? 'success' : 'primary'">
+          </ion-progress-bar>
+
+          <p *ngIf="getProgress() === 1">🎉 ¡Todas las tareas completadas!</p>
+          <p *ngIf="getProgress() < 0.5">⚠️ ¡Vamos, aún hay trabajo por hacer!</p>
+
+        </ion-card-content>
+      </ion-card>
+
+    </div>
+
+    <ion-list lines="none">
+      <ion-item-sliding *ngFor="let task of tasks">
+
+        <ion-item class="task-item">
+          <ion-checkbox
+            slot="start"
+            [checked]="task.done"
+            (ionChange)="toggleDone(task, $event.detail.checked)">
+          </ion-checkbox>
+
+          <ion-label
+            (click)="updateTask(task)"
+            [ngClass]="{'task-done': task.done}">
+            {{ task.title }}
+          </ion-label>
+
+          <ion-button
+            slot="end"
+            fill="clear"
+            color="danger"
+            (click)="confirmDelete(task)">
+            <ion-icon name="trash-outline"></ion-icon>
+          </ion-button>
+
+        </ion-item>
+
+        <ion-item-options side="end">
+          <ion-item-option color="danger" (click)="confirmDelete(task)">
+            Borrar
+          </ion-item-option>
+        </ion-item-options>
+
+      </ion-item-sliding>
+    </ion-list>
+    <div *ngIf="tasks.length === 0 && !loading" class="empty-state">
+      <ion-icon name="happy-outline"></ion-icon>
+      <p>¡Todo al día!</p>
+    </div>
+    <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+      <ion-fab-button (click)="open()">
+        <ion-icon name="add"></ion-icon>
+      </ion-fab-button>
+    </ion-fab>
+
+  </div>
+</ion-content>
